@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: codex-document-intel
+Version: 1.0.0
+Summary: Document intelligence engine for PDF and text extraction
+Author: Genesis OSINT Team
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pydantic>=2.0.0
+Requires-Dist: genesis-core>=1.0.0
+Requires-Dist: fastapi>=0.100.0
+Requires-Dist: uvicorn>=0.22.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+
+# codex-document-intel
+
+document intelligence engine for PDF parsing and text extraction.
+
+## install
+
+```bash
+pip install -e .
+```

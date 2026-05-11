@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/codex_document_intel/__init__.py
+src/codex_document_intel/api.py
+src/codex_document_intel/ocr.py
+src/codex_document_intel/parser.py
+src/codex_document_intel.egg-info/PKG-INFO
+src/codex_document_intel.egg-info/SOURCES.txt
+src/codex_document_intel.egg-info/dependency_links.txt
+src/codex_document_intel.egg-info/requires.txt
+src/codex_document_intel.egg-info/top_level.txt
+tests/test_parser.py
