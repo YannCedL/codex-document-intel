@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEX — Document Intelligence & OCR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(18, 26, 43, 0.85);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-color: #3b82f6;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            background-image: radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.1) 0%, transparent 40%);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo { display: flex; align-items: center; gap: 0.75rem; }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .logo-title { font-size: 1.3rem; font-weight: 700; }
+        .logo-subtitle { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .text-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            color: #60a5fa;
+            line-height: 1.6;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-label { color: var(--text-muted); }
+        .info-val { font-weight: 600; text-align: right; }
+
+        .badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">📜</div>
+            <div>
+                <div class="logo-title">CODEX</div>
+                <div class="logo-subtitle">OCR & Document Intelligence</div>
+            </div>
+        </div>
+        <div class="badge">OCR ENGINE ONLINE</div>
+    </header>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">Texte Extrait & Reconnaissance OCR</div>
+            <div class="text-box" id="docText">Extraction du document en cours...</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Entités Clés Détectées</div>
+            <div class="info-row"><span class="info-label">Type de Document</span><span class="info-val" id="docType">-</span></div>
+            <div class="info-row"><span class="info-label">SIREN Détectés</span><span class="info-val" id="docSiren">-</span></div>
+            <div class="info-row"><span class="info-label">Montants Extraits</span><span class="info-val" id="docAmounts">-</span></div>
+            <div class="info-row"><span class="info-label">Nombre de Mots</span><span class="info-val" id="docWords">-</span></div>
+        </div>
+    </div>
+
+    <script>
+        async function analyserDocumentDemo() {
+            try {
+                const response = await fetch('/api/v1/parse?filepath=facture_sample.pdf');
+                const contract = await response.json();
+                const r = contract.result;
+
+                document.getElementById('docText').textContent = r.extracted_text || '-';
+                document.getElementById('docType').textContent = r.entities.document_type || 'PDF';
+                document.getElementById('docSiren').textContent = (r.entities.siren_found || []).join(', ') || 'Aucun';
+                document.getElementById('docAmounts').textContent = (r.entities.amounts_found || []).join(', ') || '-';
+                document.getElementById('docWords').textContent = r.word_count || '0';
+
+            } catch (err) {
+                console.error("Erreur lors de l'analyse OCR.");
+            }
+        }
+
+        window.onload = analyserDocumentDemo;
+    </script>
+</body>
+</html>
