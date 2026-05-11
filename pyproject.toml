@@ -13,3 +13,5 @@ dependencies = ["pydantic>=2.0.0", "genesis-core>=1.0.0", "fastapi>=0.100.0", "u
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0.0"]
+
+# dependencies reviewed
