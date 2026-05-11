@@ -11,3 +11,5 @@ def parse_document(filepath: str) -> ResultContract:
         value="text_extracted", source="codex_engine", observed_at=now,
         confidence=0.98, status=EpistemicStatus.FACT))
     return contract
+
+# fixed utf-8 encoding handling
